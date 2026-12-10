@@ -2,682 +2,924 @@
 <html lang="en">
 
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Tran Cong Tan - Unity Developer</title>
-
-  <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
-
-    html{
-      scroll-behavior:smooth;
-    }
-
-    body{
-      font-family: Arial, Helvetica, sans-serif;
-      background:#0f0f0f;
-      color:white;
-      line-height:1.7;
-    }
-
-    .container{
-      max-width:1200px;
-      margin:auto;
-      padding:40px 20px;
-    }
-
-    /* HERO */
-
-    .hero{
-      text-align:center;
-      padding:100px 0;
-    }
-
-    .hero h1{
-      font-size:72px;
-      margin-bottom:10px;
-      letter-spacing:2px;
-    }
-
-    .hero h2{
-      font-size:32px;
-      color:#ffb300;
-      margin-bottom:30px;
-      font-weight:500;
-    }
-
-    /* SECTION */
-
-    .section{
-      margin-top:50px;
-    }
-
-    .section-title{
-      font-size:48px;
-      margin-bottom:30px;
-      padding-bottom:15px;
-      border-bottom:2px solid #2a2a2a;
-    }
-
-    /* CARD */
-
-    .card{
-      background:#1b1b1b;
-      border-radius:24px;
-      padding:40px;
-      box-shadow:0 8px 24px rgba(0,0,0,0.3);
-    }
-
-    p{
-      font-size:22px;
-      color:#d4d4d4;
-      margin-bottom:20px;
-    }
-
-    /* PROJECT */
-
-    .project-container{
-      display:flex;
-      flex-direction:column;
-      gap:5px;
-    }
-
-    .project-name,
-    .project-body,
-    .project-screenshot,
-    .project-video-game{
-      background:#1b1b1b;
-      border-radius:24px;
-      padding:40px;
-      box-shadow:0 8px 24px rgba(0,0,0,0.3);
-    }
-
-    .project-name h3{
-      font-size:42px;
-      color:#ffb300;
-    }
-
-    .project-body h4,
-    .project-screenshot h4,
-    .project-video-game h4{
-      font-size:32px;
-      margin-bottom:25px;
-    }
-    .project-card{
-      padding-bottom:80px;
-      border-bottom:2px solid #2a2a2a;
-      margin-bottom:80px;
-    }
-    /* FEATURES */
-
-    .feature-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
-      gap:20px;
-      margin-top:20px;
-    }
-
-    .feature-item{
-      background:#252525;
-      padding:24px;
-      border-radius:18px;
-      font-size:20px;
-      transition:0.3s;
-    }
-
-    .feature-item:hover{
-      background:#303030;
-      transform:translateY(-4px);
-    }
-
-    /* SCREENSHOT */
-
-    .gallery{
-      display:grid;
-      grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
-      gap:20px;
-      margin-top:20px;
-    }
-
-    .gallery img{
-      width:100%;
-      border-radius:18px;
-      transition:0.3s;
-    }
-
-    .gallery img:hover{
-      transform:scale(1.02);
-    }
-
-    /* VIDEO */
-
-    iframe{
-      width:100%;
-      height:600px;
-      border-radius:20px;
-      margin-top:20px;
-    }
-
-    /* CONTACT */
-
-    .contact-email{
-      color:#ffb300;
-      text-decoration:none;
-    }
-
-    /* FOOTER */
-
-    .footer{
-      margin-top:120px;
-      text-align:center;
-      color:#777;
-      padding-bottom:40px;
-      font-size:18px;
-    }
-
-    /* MOBILE */
-
-    @media(max-width:768px){
-
-      .hero h1{
-        font-size:42px;
-      }
-
-      .hero h2{
-        font-size:24px;
-      }
-
-      .section-title{
-        font-size:34px;
-      }
-
-      .project-name h3{
-        font-size:30px;
-      }
-
-      .project-body h4,
-      .project-screenshot h4,
-      .project-video-game h4{
-        font-size:24px;
-      }
-
-      p{
-        font-size:18px;
-      }
-
-      iframe{
-        height:250px;
-      }
-
-      .card,
-      .project-name,
-      .project-body,
-      .project-screenshot,
-      .project-video-game{
-        padding:24px;
-      }
-
-    }
-    .feature-list{
-  margin-top:20px;
-  margin-left:25px;
-}
-
-.feature-list li{
-  font-size:20px;
-  color:#d4d4d4;
-  margin-bottom:16px;
-  line-height:1.5;
-}
-
-@media(max-width:768px){
-
-  .feature-list li{
-    font-size:18px;
-  }
-
-}
-    /* IMAGE POPUP */
-    
-    .image-popup{
-      display:none;
-      position:fixed;
-      z-index:9999;
-      left:0;
-      top:0;
-      width:100%;
-      height:100%;
-      background:rgba(0,0,0,0.9);
-      justify-content:center;
-      align-items:center;
-      padding:20px;
-    }
-    
-    .popup-content{
-      max-width:90%;
-      max-height:90%;
-      border-radius:16px;
-      animation:zoomIn 0.3s ease;
-    }
-    
-    .close-popup{
-      position:absolute;
-      top:30px;
-      right:40px;
-      color:white;
-      font-size:50px;
-      cursor:pointer;
-    }
-    
-    .gallery img{
-      cursor:pointer;
-    }
-    
-    @keyframes zoomIn{
-      from{
-        transform:scale(0.8);
-        opacity:0;
-      }
-    
-      to{
-        transform:scale(1);
-        opacity:1;
-      }
-    }
-  </style>
-
+  <title>TRẦN CÔNG TÂN — Unity Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of TRẦN CÔNG TÂN, a Unity Developer with 3+ years of experience in mobile game development, gameplay systems, uGUI, UI Toolkit, DOTween, and SmartFoxServer multiplayer."
+  >
+  <meta property="og:title" content="TRẦN CÔNG TÂN — Unity Developer">
+  <meta
+    property="og:description"
+    content="Unity Developer with 3+ years of experience in mobile game development, gameplay systems, and responsive UI/UX implementation."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tctan0905.github.io/">
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffb300' font-family='monospace' font-size='26' font-weight='700'%3ETT%3C/text%3E%3C/svg%3E"
+  >
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 
-<body>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <div class="container">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">TT</span>
+        <span>TRẦN CÔNG TÂN</span>
+      </a>
 
+      <button
+        id="navToggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <ul id="navMenu" class="nav-links">
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
     <!-- HERO -->
-
     <section class="hero">
-
-      <h1>TRẦN CÔNG TÂN</h1>
-
-      <h2>Unity Developer</h2>
-
+      <div class="container">
+        <div class="hero-card">
+          <p class="hero-eyebrow">3+ Years of Experience • Android &amp; iOS</p>
+          <h1>TRẦN CÔNG TÂN</h1>
+          <p class="hero-role">Unity Developer</p>
+          <p class="hero-intro">
+            Unity Developer with 3+ years of experience in mobile game development,
+            gameplay systems, and responsive UI/UX implementation using Unity and C#.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            <!-- Add your CV PDF to assets/ (e.g. assets/CV.pdf), set href, and remove hidden -->
+            <a
+              id="downloadCvHero"
+              href=""
+              class="btn btn-ghost"
+              download
+              hidden
+            >
+              Download CV
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ABOUT ME -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Profile</p>
+          <h2 class="section-title">About Me</h2>
+        </div>
 
-    <section class="section">
+        <div class="card about-grid">
+          <div class="about-copy">
+            <p>
+              I am a Unity Developer with 3+ years of experience building mobile games
+              for Android and iOS, focused on gameplay implementation and intuitive,
+              visually polished Game User Interfaces.
+            </p>
+            <p>
+              I bridge the gap between design and programming—translating UI/UX layouts
+              into maintainable C# systems with Unity uGUI, UI Toolkit, and DOTween while
+              ensuring menus, HUDs, and interactive mechanics stay responsive and optimized
+              for mobile performance.
+            </p>
+          </div>
 
-      <div class="section-title">
-        👨‍💻 About Me
+          <div class="about-highlights">
+            <h3>Core Focus</h3>
+            <ul class="check-list">
+              <li>Unity &amp; C# Gameplay Implementation</li>
+              <li>Responsive uGUI &amp; UI Toolkit Interfaces</li>
+              <li>DOTween Animations &amp; Tactile Feedback</li>
+              <li>SmartFoxServer Realtime Multiplayer</li>
+              <li>Android &amp; iOS Mobile Optimization</li>
+            </ul>
+          </div>
+        </div>
       </div>
-
-      <div class="card">
-
-        <p>
-          I am a Unity Developer with 3 years of experience dedicated
-          to building intuitive and visually stunning Game User Interfaces.
-        </p>
-
-        <p>
-          I bridge the gap between design and code, ensuring that every menu,
-          HUD, and interaction is not only beautiful but also highly optimized
-          for performance.
-        </p>
-
-      </div>
-
     </section>
 
-    <!-- PROJECT -->
+    <!-- TECHNICAL SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Capabilities</p>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
 
-    <section class="section">
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M8 20h8M12 18v2" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Unity &amp; UI Development</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Unity</li>
+              <li class="tag">C#</li>
+              <li class="tag">uGUI</li>
+              <li class="tag">UI Toolkit</li>
+              <li class="tag">DOTween</li>
+            </ul>
+          </article>
 
-      <div class="section-title">
-        🎮 Project
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 12h4m-2-2v4m7-3h.01M18 13h.01" stroke-linecap="round" />
+                  <rect x="2" y="6" width="20" height="12" rx="4" />
+                </svg>
+              </span>
+              <h3>Gameplay &amp; Multiplayer</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Gameplay Logic</li>
+              <li class="tag">Drag and Drop</li>
+              <li class="tag">Touch Input</li>
+              <li class="tag">SmartFoxServer</li>
+              <li class="tag">Real-time Synchronization</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>Optimization</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Object Pooling</li>
+              <li class="tag">Mobile Optimization</li>
+              <li class="tag">Android</li>
+              <li class="tag">iOS</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="6" cy="6" r="2" />
+                  <circle cx="18" cy="6" r="2" />
+                  <circle cx="6" cy="18" r="2" />
+                  <path d="M6 8v8M18 8a6 6 0 0 1-6 6H6" />
+                </svg>
+              </span>
+              <h3>Development Tools</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Git</li>
+              <li class="tag">SVN</li>
+            </ul>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="project-container">
-
-        <div class="project-name">
-
-          <h3>
-            <a
-              href="https://play.google.com/store/apps/details?id=com.groot.dcard.dragontiger"
-              target="_blank">
-              
-              Dragon Tiger
-            </a>
-          </h3>
-
+    <!-- WORK EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Career</p>
+          <h2 class="section-title">Work Experience</h2>
         </div>
 
-        <div class="project-body">
+        <div class="card timeline-card">
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <div>
+                <h3 class="timeline-role">
+                  Unity Developer <span class="timeline-company">@ Groot</span>
+                </h3>
+              </div>
+              <span class="timeline-date">September 2022 – June 2026</span>
+            </div>
 
-          <h4>
-            📌 Description
-          </h4>
+            <p class="timeline-summary">
+              Developed mobile games in Unity and C# for Android and iOS, owning client-side
+              gameplay features, UI/UX implementation, and real-time multiplayer integration.
+            </p>
 
-          <p>
-            Dragon Tiger is a mobile multiplayer realtime casino game
-            where players can participate in multiple game modes such as
-            Dragon Tiger, Poker, Blackjack, Baccarat, Rummy,
-            Teen Patti, and Andar Bahar.
-          </p>
+            <ul class="check-list">
+              <li>Implemented core gameplay systems, game modes, touch input, and drag-and-drop interactions in C#.</li>
+              <li>Built responsive menus, HUDs, and interactive UI flows using Unity uGUI, UI Toolkit, and DOTween animations.</li>
+              <li>Integrated SmartFoxServer client-side multiplayer networking and real-time client-server state synchronization.</li>
+              <li>Applied object pooling and cross-platform mobile optimization techniques for Android and iOS targets.</li>
+              <li>Collaborated with designers and backend teams using Git and SVN version control workflows.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <p>
-            The game focuses on fast gameplay experience,
-            realtime interaction, and multiplayer online systems
-            optimized for mobile platforms.
-          </p>
-
-          <p>
-            Players can join online rooms, tournaments,
-            mission systems, battle systems,
-            and compete with other players through
-            realtime synchronization systems.
-          </p>
-
-          <h4 style="margin-top:40px;">
-            🚀 Key Features
-          </h4>
-
-<ul class="feature-list">
-
-  <li> Multiplayer realtime gameplay</li>
-
-  <li> Multiple game modes</li>
-
-  <li> Betting systems</li>
-
-  <li> Card dealing systems</li>
-
-  <li> Drag-and-drop interactions</li>
-
-  <li> Normal, mission & battle systems</li>
-
-  <li> Responsive mobile UI</li>
-
-  <li> Gameplay animations & visual effects</li>
-
-  <li> Realtime synchronization</li>
-
-  <li> Cross-platform mobile optimization</li>
-
-</ul>
-
+    <!-- FEATURED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Portfolio</p>
+          <h2 class="section-title">Featured Projects</h2>
         </div>
 
-        <div class="project-screenshot">
+        <div class="projects-stack">
+          <!-- FLAGSHIP: DRAGON TIGER -->
+          <article class="project-card project-card--flagship">
+            <header class="project-header">
+              <div>
+                <div class="project-badges">
+                  <span class="badge badge--accent">Flagship Project</span>
+                  <span class="badge">Android / iOS</span>
+                  <span class="badge">Realtime Multiplayer</span>
+                </div>
+                <h3 class="project-title">Dragon Tiger</h3>
+                <p class="project-role">
+                  <strong>Role:</strong> Unity Client Developer – Gameplay &amp; UI Developer
+                </p>
+              </div>
 
-          <h4>
-            Screenshots
-          </h4>
+              <div class="project-actions">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.groot.dcard.dragontiger"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  <span>View on Google Play</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
 
-          <div class="gallery">
+                <a
+                  href="https://apps.apple.com/vn/app/dragon-tiger-online-casino/id1580492133?l=vi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                >
+                  <span>View on App Store</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </header>
 
-            <img
-              src="assets/home.jpg"
-              alt="Home Game">
+            <div class="flagship-media-grid">
+              <div>
+                <p class="media-block-title">Gameplay Video</p>
+                <div class="video-frame">
+                  <button
+                    type="button"
+                    class="video-facade"
+                    data-video-id="nsbMe988lXQ"
+                    data-video-title="Dragon Tiger Gameplay"
+                    aria-label="Play Dragon Tiger gameplay video"
+                  >
+                    <img
+                      src="https://i.ytimg.com/vi/nsbMe988lXQ/hqdefault.jpg"
+                      alt="Dragon Tiger gameplay video thumbnail"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span class="video-play-btn" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                    <span class="video-play-label">Click to load YouTube video</span>
+                  </button>
+                </div>
+              </div>
 
-            <img
-              src="assets/shop.jpg"
-              alt="Shop Game">
+              <div>
+                <p class="media-block-title">Screenshots</p>
+                <div class="gallery-grid">
+                  <button
+                    type="button"
+                    class="gallery-thumb"
+                    data-full="assets/gameplay.jpg"
+                    data-caption="Dragon Tiger — Live multiplayer table gameplay"
+                  >
+                    <img
+                      src="assets/gameplay.jpg"
+                      alt="Dragon Tiger live multiplayer table gameplay"
+                      width="3120"
+                      height="1440"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span class="gallery-caption">Live Table Gameplay</span>
+                  </button>
 
-           <img
-              src="assets/othergame.jpg"
-              alt="Other Game">
+                  <button
+                    type="button"
+                    class="gallery-thumb"
+                    data-full="assets/home.jpg"
+                    data-caption="Dragon Tiger — Main lobby and navigation UI"
+                  >
+                    <img
+                      src="assets/home.jpg"
+                      alt="Dragon Tiger main lobby UI"
+                      width="3120"
+                      height="1440"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span class="gallery-caption">Main Lobby UI</span>
+                  </button>
 
-            <img
-              src="assets/battlemode.jpg"
-              alt="Mode Battle">
-            
-             <img
-              src="assets/mission.jpg"
-              alt="Mission Game">
-            
-            <img
-              src="assets/gameplay.jpg"
-              alt="Game Play">
-            
-            <img
-              src="assets/modemission.jpg"
-              alt="Game Play Mission">
-            
-            <img
-              src="assets/luckycard.jpg"
-              alt="Lucky Card mini game">
-            
-            <img
-              src="assets/dailyreward.jpg"
-              alt="Daily Reward">
+                  <button
+                    type="button"
+                    class="gallery-thumb"
+                    data-full="assets/mission.jpg"
+                    data-caption="Dragon Tiger — Daily event mission &amp; quest screen"
+                  >
+                    <img
+                      src="assets/mission.jpg"
+                      alt="Dragon Tiger mission and quest screen"
+                      width="3120"
+                      height="1440"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span class="gallery-caption">Missions &amp; Events</span>
+                  </button>
 
-            <img
-              src="assets/roulette.jpg"
-              alt="Roulette">
+                  <button
+                    type="button"
+                    class="gallery-thumb"
+                    data-full="assets/shop.jpg"
+                    data-caption="Dragon Tiger — Shop and reward popup UI"
+                  >
+                    <img
+                      src="assets/shop.jpg"
+                      alt="Dragon Tiger shop screen"
+                      width="3120"
+                      height="1440"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span class="gallery-caption">Shop &amp; Rewards</span>
+                  </button>
+                </div>
 
-             <img
-              src="assets/ranking.jpg"
-              alt="Ranking Game">
+                <div class="gallery-controls">
+                  <button
+                    id="toggleGalleryBtn"
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    aria-expanded="false"
+                    aria-controls="dragonTigerExtraGallery"
+                  >
+                    View all 12 screenshots
+                  </button>
+                  <span class="gallery-count">Click any image to zoom</span>
+                </div>
+              </div>
+            </div>
 
+            <div id="dragonTigerExtraGallery" class="gallery-extra" hidden>
+              <div class="gallery-grid gallery-grid--expanded">
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  data-full="assets/othergame.jpg"
+                  data-caption="Dragon Tiger — Multi-game mode selector"
+                >
+                  <img
+                    src="assets/othergame.jpg"
+                    alt="Multi-game mode selector"
+                    width="3120"
+                    height="1440"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="gallery-caption">Game Mode Selector</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  data-full="assets/battlemode.jpg"
+                  data-caption="Dragon Tiger — Battle mode selection (1v1, 3v3, 5v5)"
+                >
+                  <img
+                    src="assets/battlemode.jpg"
+                    alt="Battle mode selection"
+                    width="3120"
+                    height="1440"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="gallery-caption">Battle Mode</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  data-full="assets/modemission.jpg"
+                  data-caption="Dragon Tiger — Mission gameplay table and Top Users drawer"
+                >
+                  <img
+                    src="assets/modemission.jpg"
+                    alt="Mission gameplay table"
+                    width="3120"
+                    height="1440"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="gallery-caption">Mission Table Mode</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  data-full="assets/shopmode.jpg"
+                  data-caption="Dragon Tiger — Shop category selector modal"
+                >
+                  <img
+                    src="assets/shopmode.jpg"
+                    alt="Shop category selector modal"
+                    width="3120"
+                    height="1440"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="gallery-caption">Shop Category Modal</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  data-full="assets/luckycard.jpg"
+                  data-caption="Dragon Tiger — Lucky Cards mini-game"
+                >
+                  <img
+                    src="assets/luckycard.jpg"
+                    alt="Lucky Cards mini-game"
+                    width="3120"
+                    height="1440"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="gallery-caption">Lucky Cards Mini-Game</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  data-full="assets/dailyreward.jpg"
+                  data-caption="Dragon Tiger — 7-day Daily Bonus UI"
+                >
+                  <img
+                    src="assets/dailyreward.jpg"
+                    alt="Daily Reward popup"
+                    width="3120"
+                    height="1440"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="gallery-caption">Daily Bonus</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  data-full="assets/roulette.jpg"
+                  data-caption="Dragon Tiger — Roulette reward modal"
+                >
+                  <img
+                    src="assets/roulette.jpg"
+                    alt="Roulette reward modal"
+                    width="3120"
+                    height="1440"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="gallery-caption">Roulette Modal</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  data-full="assets/ranking.jpg"
+                  data-caption="Dragon Tiger — Daily, Monthly &amp; Yearly Ranking leaderboard"
+                >
+                  <img
+                    src="assets/ranking.jpg"
+                    alt="Ranking leaderboard screen"
+                    width="3120"
+                    height="1440"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="gallery-caption">Ranking Leaderboard</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="project-details-grid">
+              <div class="project-block">
+                <h4>Overview</h4>
+                <p>
+                  Dragon Tiger is a mobile multiplayer realtime casino game where players can
+                  participate in multiple game modes such as Dragon Tiger, Poker, Blackjack,
+                  Baccarat, Rummy, Teen Patti, and Andar Bahar.
+                </p>
+                <p>
+                  The game focuses on fast gameplay experience, realtime interaction, and
+                  multiplayer online systems optimized for mobile platforms.
+                </p>
+                <p>
+                  Players can join online rooms, tournaments, mission systems, battle
+                  systems, and compete with other players through realtime synchronization
+                  systems.
+                </p>
+
+                <div class="project-stack">
+                  <h4>Technical Highlights</h4>
+                  <ul class="tag-list">
+                    <li class="tag">Unity</li>
+                    <li class="tag">C#</li>
+                    <li class="tag">uGUI</li>
+                    <li class="tag">DOTween</li>
+                    <li class="tag">SmartFoxServer</li>
+                    <li class="tag">Object Pooling</li>
+                    <li class="tag">Android / iOS</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="project-block">
+                <h4>Responsibilities &amp; Key Features</h4>
+                <div class="feature-groups">
+                  <div>
+                    <p class="feature-group-title">Gameplay &amp; State Systems</p>
+                    <ul class="check-list">
+                      <li><strong>Multiple Game Modes &amp; Gameplay State Management:</strong> Normal, mission, and battle systems across all card modes.</li>
+                      <li><strong>Betting Systems &amp; Card Dealing Systems:</strong> Chip selection, round flow, and <strong>Score Calculation</strong> logic.</li>
+                      <li><strong>Drag and Drop:</strong> Interactive drag-and-drop card and betting interactions.</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <p class="feature-group-title">Multiplayer &amp; Networking</p>
+                    <ul class="check-list">
+                      <li><strong>Real-time Multiplayer:</strong> Multiplayer realtime gameplay across online rooms and tournaments.</li>
+                      <li><strong>Realtime Synchronization:</strong> Client-server state synchronization powered by SmartFoxServer.</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <p class="feature-group-title">UI/UX &amp; Mobile Optimization</p>
+                    <ul class="check-list">
+                      <li><strong>UI/UX Implementation &amp; Responsive Mobile UI:</strong> Lobby, shop, ranking, mission, and battle interfaces.</li>
+                      <li><strong>DOTween Animations:</strong> Gameplay animations and visual effects.</li>
+                      <li><strong>Android/iOS Optimization:</strong> Cross-platform mobile optimization and object pooling.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECONDARY PROJECTS GRID -->
+          <div class="projects-secondary-grid">
+            <!-- HOMELESS LIFE -->
+            <article class="project-card">
+              <header class="project-header">
+                <div>
+                  <div class="project-badges">
+                    <span class="badge">Mobile Simulation</span>
+                    <span class="badge">Gameplay</span>
+                  </div>
+                  <h3 class="project-title">Homeless Life</h3>
+                  <p class="project-role">
+                    <strong>Role:</strong> Unity Developer – Gameplay
+                  </p>
+                </div>
+              </header>
+
+              <div>
+                <p class="media-block-title">Gameplay Showcase</p>
+                <div class="video-frame">
+                  <button
+                    type="button"
+                    class="video-facade"
+                    data-video-id="4--rHKBnmU8"
+                    data-video-title="Homeless Life Gameplay"
+                    aria-label="Play Homeless Life gameplay video"
+                  >
+                    <img
+                      src="https://i.ytimg.com/vi/4--rHKBnmU8/hqdefault.jpg"
+                      alt="Homeless Life gameplay video thumbnail"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span class="video-play-btn" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                    <span class="video-play-label">Click to load YouTube video</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-block">
+                <h4>Overview</h4>
+                <p>
+                  Casual mobile simulation game where players take the role of a homeless
+                  character, interact with pedestrians to earn rewards, unlock items, and
+                  complete missions through progression systems.
+                </p>
+              </div>
+
+              <div class="project-block">
+                <h4>Responsibilities &amp; Key Features</h4>
+                <ul class="check-list">
+                  <li>Gameplay logic and tap interaction mechanics.</li>
+                  <li>Player progression, inventory, and upgrade systems.</li>
+                  <li>Mission systems, rewards, and unlockable content.</li>
+                  <li>Responsive mobile UI, customization events, and localization support.</li>
+                </ul>
+              </div>
+
+              <div class="project-block">
+                <h4>Technical Highlights</h4>
+                <ul class="tag-list">
+                  <li class="tag">Unity</li>
+                  <li class="tag">C#</li>
+                  <li class="tag">Gameplay Logic</li>
+                  <li class="tag">Touch Input</li>
+                  <li class="tag">Responsive UI</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- SHAKING BALL -->
+            <article class="project-card">
+              <header class="project-header">
+                <div>
+                  <div class="project-badges">
+                    <span class="badge">Mobile Casual</span>
+                    <span class="badge">Motion Sensor</span>
+                  </div>
+                  <h3 class="project-title">Shaking Ball</h3>
+                  <p class="project-role">
+                    <strong>Role:</strong> Unity Developer – Gameplay &amp; Motion Sensor
+                  </p>
+                </div>
+              </header>
+
+              <div>
+                <p class="media-block-title">Gameplay Showcase</p>
+                <div class="video-frame">
+                  <button
+                    type="button"
+                    class="video-facade"
+                    data-video-id="zylyKlQ2Gwc"
+                    data-video-title="Shaking Ball Gameplay"
+                    aria-label="Play Shaking Ball gameplay video"
+                  >
+                    <img
+                      src="https://i.ytimg.com/vi/zylyKlQ2Gwc/hqdefault.jpg"
+                      alt="Shaking Ball gameplay video thumbnail"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span class="video-play-btn" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                    <span class="video-play-label">Click to load YouTube video</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-block">
+                <h4>Overview</h4>
+                <p>
+                  Mobile casual game using motion sensor mechanics to control the direction
+                  and throwing force of the ball. Players must achieve required scores to
+                  unlock new levels and progress through the game.
+                </p>
+              </div>
+
+              <div class="project-block">
+                <h4>Responsibilities &amp; Key Features</h4>
+                <ul class="check-list">
+                  <li>Motion sensor input handling for throwing direction and force.</li>
+                  <li>Physics-based ball movement and interaction logic.</li>
+                  <li>Gameplay logic and score calculation systems.</li>
+                  <li>Level Progression &amp; Unlock System.</li>
+                </ul>
+              </div>
+
+              <div class="project-block">
+                <h4>Technical Highlights</h4>
+                <ul class="tag-list">
+                  <li class="tag">Unity</li>
+                  <li class="tag">C#</li>
+                  <li class="tag">Motion Sensor Input</li>
+                  <li class="tag">Physics Gameplay</li>
+                  <li class="tag">Level Progression</li>
+                </ul>
+              </div>
+            </article>
           </div>
-
-        </div>
-
-        <div class="project-video-game">
-
-          <h4>
-            Video Gameplay
-          </h4>
-
-          <iframe
-            src="https://www.youtube.com/embed/nsbMe988lXQ?si=z7g89rWOGT0h_ufx"
-            title="Dragon Tiger Gameplay"
-            frameborder="0"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-        <div class="project-card">
-          
         </div>
       </div>
-
-    
-<div class="project-container">
-
-        <div class="project-name">
-
-          <h3>
-              Homeless Life
-          </h3>
-
-        </div>
-
-        <div class="project-body">
-
-          <h4>
-            📌 Description
-          </h4>
-
-          <p>
-            Casual mobile simulation game where players take the role of a homeless character, 
-            interact with pedestrians to earn rewards, unlock items, and complete missions through progression systems.
-          </p>
-          
-          <h4 style="margin-top:40px;">
-            🚀 Key Features
-          </h4>
-
-<ul class="feature-list">
-
-  <li> Tap interaction gameplay</li>
-
-  <li> Inventory, unlock & upgrade systems</li>
-
-  <li> Mission & reward systems</li>
-
-  <li> Responsive mobile UI</li>
-
-  <li> Customization events</li>
-
-  <li> Localization support</li>
-
-</ul>
-
-        </div>
-  
-        <div class="project-video-game">
-
-          <h4>
-            Video Gameplay
-          </h4>
-
-          <iframe
-            src="https://www.youtube.com/embed/4--rHKBnmU8?si=Xzs8obPOZM0x0n4D"
-            title="Homeless Life Gameplay"
-            frameborder="0"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-        <div class="project-card">
-          
-        </div>
-      </div>
-      
-      <div class="project-container">
-
-        <div class="project-name">
-          <h3>
-            Shaking Ball
-          </h3>
-        </div>
-
-        <div class="project-body">
-
-          <h4>
-            📌 Description
-          </h4>
-
-          <p>
-            Mobile casual game using motion sensor mechanics to control the direction and throwing force of the ball.
-            Players must achieve required scores to unlock new levels and progress through the game.
-          </p>
-          
-          <h4 style="margin-top:40px;">
-            🚀 Key Features
-          </h4>
-
-          <ul class="feature-list">
-    
-            <li> Motion sensor controls</li>
-    
-            <li> Physics-based gameplay</li>
-    
-            <li> Design level</li>
-    
-          </ul>
-        </div>
-          <div class="project-video-game">
-
-          <h4>
-            Video Gameplay
-          </h4>
-
-          <iframe
-            src="https://www.youtube.com/embed/zylyKlQ2Gwc?si=o_D9pE1DZf2pStd6"
-            title="Shaking Ball Gameplay"
-            frameborder="0"
-            allowfullscreen>
-          </iframe>
-
-          </div>
-        </div>
     </section>
 
     <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Get In Touch</p>
+          <h2 class="section-title">Contact</h2>
+        </div>
 
-    <section class="section">
+        <div class="card contact-card">
+          <p class="contact-intro">
+            Open to Unity Developer opportunities focusing on mobile gameplay systems,
+            uGUI / UI Toolkit architecture, and multiplayer client development.
+          </p>
 
-      <div class="section-title">
-          Contact Me
+          <div class="contact-grid">
+            <a href="mailto:trancongtan0905@gmail.com" class="contact-item">
+              <span class="contact-label">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+                Email
+              </span>
+              <span class="contact-value">trancongtan0905@gmail.com</span>
+            </a>
+
+            <a
+              href="https://github.com/tctan0905"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item"
+            >
+              <span class="contact-label">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                GitHub
+              </span>
+              <span class="contact-value">github.com/tctan0905</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/tan-tran-dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item"
+            >
+              <span class="contact-label">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M8 11v5M8 8v.01M12 16v-5c0-1.1.9-2 2-2s2 .9 2 2v5" stroke-linecap="round" />
+                </svg>
+                LinkedIn
+              </span>
+              <span class="contact-value">linkedin.com/in/tan-tran-dev</span>
+            </a>
+
+            <!-- Add your CV PDF to assets/ (e.g. assets/CV.pdf), set href, and remove hidden -->
+            <a
+              id="downloadCvContact"
+              href=""
+              class="contact-item"
+              download
+              hidden
+            >
+              <span class="contact-label">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 3v5h5M12 11v6M9 14l3 3 3-3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Resume / CV
+              </span>
+              <span class="contact-value">Download CV (PDF)</span>
+            </a>
+          </div>
+
+          <div class="contact-actions-bar">
+            <button
+              id="copyEmailBtn"
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-email="trancongtan0905@gmail.com"
+            >
+              Copy Email Address
+            </button>
+            <span id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
       </div>
-
-      <div class="card">
-        
-        <p>
-          📧 Email:
-          <a
-            href="mailto:trancongtan0905@gmail.com"
-            class="contact-email">
-
-            trancongtan0905@gmail.com
-
-          </a>
-        </p>
-
-      </div>
-
     </section>
+  </main>
 
-    <div class="footer">
-
-      © 2026 Tran Cong Tan - Unity Developer Portfolio
-
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 TRẦN CÔNG TÂN &mdash; Unity Developer Portfolio</p>
+      <a href="#top" class="footer-top-link">Back to top &uarr;</a>
     </div>
+  </footer>
 
+  <!-- ACCESSIBLE LIGHTBOX MODAL -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxCaption"
+    hidden
+  >
+    <div class="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <span id="lightboxCounter" class="lightbox-counter">1 / 12</span>
+        <button
+          id="lightboxClose"
+          type="button"
+          class="lightbox-close"
+          aria-label="Close image preview"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button
+          id="lightboxPrev"
+          type="button"
+          class="lightbox-nav lightbox-nav--prev"
+          aria-label="Previous screenshot"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <img id="lightboxImage" class="lightbox-image" src="" alt="">
+
+        <button
+          id="lightboxNext"
+          type="button"
+          class="lightbox-nav lightbox-nav--next"
+          aria-label="Next screenshot"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
   </div>
-  
-<!-- IMAGE POPUP -->
-
-<div id="imagePopup" class="image-popup">
-
-  <span class="close-popup">&times;</span>
-
-  <img class="popup-content" id="popupImage">
-
-</div>
-  <script>
-
-  const popup = document.getElementById("imagePopup");
-  const popupImage = document.getElementById("popupImage");
-  const galleryImages = document.querySelectorAll(".gallery img");
-  const closePopup = document.querySelector(".close-popup");
-
-  galleryImages.forEach((img) => {
-
-    img.addEventListener("click", () => {
-
-      popup.style.display = "flex";
-      popupImage.src = img.src;
-
-    });
-
-  });
-
-  closePopup.addEventListener("click", () => {
-
-    popup.style.display = "none";
-
-  });
-
-  popup.addEventListener("click", (e) => {
-
-    if(e.target === popup){
-
-      popup.style.display = "none";
-
-    }
-
-  });
-
-</script>
 </body>
 
 </html>
